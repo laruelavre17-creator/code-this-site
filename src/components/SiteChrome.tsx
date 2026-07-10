@@ -1,37 +1,40 @@
 import { Link } from "@tanstack/react-router";
-import { Send, Star } from "lucide-react";
+import { Send, Sparkles, Star } from "lucide-react";
 import { SITE } from "@/config/site";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 backdrop-blur-md bg-background/70 border-b border-border/60">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <Link to="/" className="flex items-center gap-2 shrink-0">
-          <img
-            src={SITE.logoUrl}
-            alt=""
-            className="w-10 h-10 rounded-full object-cover ring-1 ring-primary/60"
-          />
-          <span className="display text-lg sm:text-xl text-gradient-gold tracking-wider hidden xs:inline">
-            {SITE.brandName}
-          </span>
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-background/70 backdrop-blur-2xl">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <Link to="/" className="flex shrink-0 items-center gap-3 rounded-full px-2 py-1 transition hover:bg-white/5">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/30 bg-primary/10">
+            <img src={SITE.logoUrl} alt="" className="h-8 w-8 rounded-full object-cover" />
+          </div>
+          <div className="flex flex-col leading-none">
+            <span className="display hidden text-sm tracking-[0.2em] text-gradient-gold sm:block">
+              {SITE.brandName}
+            </span>
+            <span className="hidden text-[10px] uppercase tracking-[0.28em] text-muted-foreground sm:block">
+              Premium delivery
+            </span>
+          </div>
         </Link>
         <div className="flex items-center gap-2">
           <a
             href={SITE.reviewsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-bold tracking-wider border border-primary/50 text-primary hover:bg-primary/10 transition"
+            className="btn-secondary hidden sm:inline-flex"
           >
-            <Star className="w-3.5 h-3.5" /> RECENSIONI
+            <Star className="h-3.5 w-3.5" /> Recensioni
           </a>
           <a
             href={SITE.telegramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full px-3 sm:px-5 py-2 text-[11px] sm:text-xs font-bold tracking-wider bg-primary text-primary-foreground hover:brightness-110 transition glow-gold"
+            className="btn-primary"
           >
-            <Send className="w-3.5 h-3.5" /> TELEGRAM
+            <Send className="h-3.5 w-3.5" /> Telegram
           </a>
         </div>
       </div>
@@ -41,20 +44,28 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border/60 mt-8">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <img src={SITE.logoUrl} alt="" className="w-8 h-8 rounded-full object-cover" />
-        <p className="text-[10px] sm:text-xs tracking-[0.25em] uppercase text-muted-foreground text-center font-bold">
-          © {SITE.year} {SITE.brandName} · Sito dimostrativo
+    <footer className="mt-16 border-t border-white/10 bg-background/40 backdrop-blur">
+      <div className="mx-auto flex min-h-20 max-w-7xl flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full border border-primary/30 bg-primary/10">
+            <Sparkles className="h-4 w-4 text-primary" />
+          </div>
+          <div>
+            <p className="text-sm font-semibold tracking-[0.16em] text-foreground">{SITE.brandName}</p>
+            <p className="text-[11px] uppercase tracking-[0.25em] text-muted-foreground">Sito dimostrativo</p>
+          </div>
+        </div>
+        <p className="text-center text-[10px] font-semibold uppercase tracking-[0.25em] text-muted-foreground sm:text-left">
+          © {SITE.year} {SITE.brandName}
         </p>
         <a
           href={SITE.telegramUrl}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Telegram"
-          className="w-9 h-9 rounded-full bg-primary text-primary-foreground flex items-center justify-center glow-gold hover:brightness-110 transition"
+          className="btn-primary w-fit px-4 py-3"
         >
-          <Send className="w-4 h-4" />
+          <Send className="h-3.5 w-3.5" /> Contattaci
         </a>
       </div>
     </footer>

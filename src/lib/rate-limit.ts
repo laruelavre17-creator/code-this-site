@@ -65,6 +65,11 @@ export const rateLimitMiddleware = createMiddleware().server(async ({ request, n
   }
 
   const response = await next();
+
+  if (!(response instanceof Response)) {
+    return response;
+  }
+
   const remaining = Math.max(RATE_LIMIT_MAX_REQUESTS - currentEntry.count, 0);
   response.headers.set("x-ratelimit-limit", String(RATE_LIMIT_MAX_REQUESTS));
   response.headers.set("x-ratelimit-remaining", String(remaining));

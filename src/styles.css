@@ -4,20 +4,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design system definition.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
-
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -62,82 +48,82 @@
 }
 
 :root {
-  --radius: 1rem;
-
-  /* Brand: deep purple night + neon green + magenta */
-  --background: oklch(0.12 0.04 300);
-  --foreground: oklch(0.97 0.03 140);
-
-  --card: oklch(0.17 0.06 300);
-  --card-foreground: oklch(0.97 0.03 140);
-  --popover: oklch(0.17 0.06 300);
-  --popover-foreground: oklch(0.97 0.03 140);
-
-  --primary: oklch(0.85 0.28 140);              /* neon toxic green */
-  --primary-foreground: oklch(0.13 0.04 300);
-  --primary-glow: oklch(0.92 0.3 140);
-
-  --secondary: oklch(0.25 0.1 310);
-  --secondary-foreground: oklch(0.97 0.03 140);
-
-  --muted: oklch(0.22 0.06 300);
-  --muted-foreground: oklch(0.78 0.06 140);
-
-  --accent: oklch(0.68 0.32 330);               /* neon magenta */
-  --accent-foreground: oklch(0.97 0.03 140);
-
-  --destructive: oklch(0.62 0.24 18);
+  --radius: 1.1rem;
+  --background: oklch(0.085 0.02 300);
+  --foreground: oklch(0.972 0.008 145);
+  --card: oklch(0.12 0.024 300 / 0.86);
+  --card-foreground: oklch(0.972 0.008 145);
+  --popover: oklch(0.13 0.024 300 / 0.94);
+  --popover-foreground: oklch(0.972 0.008 145);
+  --primary: oklch(0.84 0.2 140);
+  --primary-foreground: oklch(0.1 0.02 300);
+  --primary-glow: oklch(0.9 0.22 140);
+  --secondary: oklch(0.2 0.04 310);
+  --secondary-foreground: oklch(0.972 0.008 145);
+  --muted: oklch(0.17 0.03 300);
+  --muted-foreground: oklch(0.78 0.03 145);
+  --accent: oklch(0.72 0.22 330);
+  --accent-foreground: oklch(0.972 0.008 145);
+  --destructive: oklch(0.66 0.2 20);
   --destructive-foreground: oklch(0.97 0.02 80);
-
-  --border: oklch(0.7 0.24 140 / 40%);
-  --input: oklch(0.3 0.08 300);
-  --ring: oklch(0.85 0.28 140);
-
-  --gradient-gold: linear-gradient(135deg, oklch(0.85 0.28 140), oklch(0.68 0.32 330), oklch(0.72 0.24 290));
-  --gradient-radial-amber: radial-gradient(60% 60% at 50% 30%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 70%);
-  --gradient-radial-crimson: radial-gradient(70% 50% at 80% 80%, color-mix(in oklab, var(--accent) 25%, transparent), transparent 70%);
-
-  --shadow-gold: 0 10px 60px -10px color-mix(in oklab, var(--primary) 80%, transparent);
-  --shadow-crimson: 0 10px 40px -10px color-mix(in oklab, var(--accent) 70%, transparent);
-
+  --border: oklch(0.78 0.18 140 / 22%);
+  --input: oklch(0.2 0.03 300);
+  --ring: oklch(0.84 0.2 140);
+  --gradient-gold: linear-gradient(135deg, oklch(0.86 0.2 140), oklch(0.74 0.22 330), oklch(0.72 0.18 280));
+  --gradient-radial-amber: radial-gradient(60% 60% at 50% 30%, color-mix(in oklab, var(--primary) 24%, transparent), transparent 70%);
+  --gradient-radial-crimson: radial-gradient(70% 50% at 80% 80%, color-mix(in oklab, var(--accent) 27%, transparent), transparent 70%);
+  --shadow-gold: 0 18px 80px -24px color-mix(in oklab, var(--primary) 70%, transparent);
+  --shadow-crimson: 0 18px 70px -24px color-mix(in oklab, var(--accent) 70%, transparent);
+  --shadow-elevated: 0 30px 120px -35px rgba(0, 0, 0, 0.7);
   --chart-1: var(--primary);
   --chart-2: var(--accent);
-  --chart-3: oklch(0.7 0.22 290);
-  --chart-4: oklch(0.75 0.24 60);
-  --chart-5: oklch(0.7 0.24 200);
-
+  --chart-3: oklch(0.72 0.2 280);
+  --chart-4: oklch(0.76 0.24 60);
+  --chart-5: oklch(0.72 0.22 200);
   --sidebar: oklch(0.14 0.05 300);
-  --sidebar-foreground: oklch(0.97 0.03 140);
+  --sidebar-foreground: oklch(0.972 0.008 145);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
   --sidebar-accent: oklch(0.22 0.06 300);
-  --sidebar-accent-foreground: oklch(0.97 0.03 140);
-  --sidebar-border: oklch(0.7 0.24 140 / 40%);
+  --sidebar-accent-foreground: oklch(0.972 0.008 145);
+  --sidebar-border: oklch(0.78 0.18 140 / 22%);
   --sidebar-ring: var(--primary);
 }
 
-
 .dark { color-scheme: dark; }
-
-
 
 @layer base {
   * { border-color: var(--color-border); }
-
+  html { scroll-behavior: smooth; }
   html, body { background: var(--color-background); color: var(--color-foreground); }
-
   body {
+    min-height: 100%;
     background-image:
       var(--gradient-radial-amber),
       var(--gradient-radial-crimson),
-      radial-gradient(80% 60% at 50% 0%, color-mix(in oklab, var(--primary) 8%, transparent), transparent 70%);
+      radial-gradient(80% 60% at 50% 0%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 70%);
     background-attachment: fixed;
-    font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
   }
-
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(140deg, color-mix(in oklab, var(--primary) 8%, transparent) 0%, transparent 35%, transparent 65%, color-mix(in oklab, var(--accent) 8%, transparent) 100%);
+    opacity: 0.35;
+  }
+  a { transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease; }
   h1, h2, h3, .display {
-    font-family: "Bebas Neue", "Anton", Impact, sans-serif;
-    letter-spacing: 0.02em;
+    font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 70%, transparent);
+    color: var(--background);
   }
 }
 
@@ -152,10 +138,93 @@
   .glow-gold { box-shadow: var(--shadow-gold); }
   .glow-crimson { box-shadow: var(--shadow-crimson); }
   .ring-gold { box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 50%, transparent), 0 0 60px -10px color-mix(in oklab, var(--primary) 50%, transparent); }
-  .card-surface {
-    background: linear-gradient(180deg, color-mix(in oklab, var(--card) 92%, transparent), color-mix(in oklab, var(--card) 70%, transparent));
+  .glass-panel {
+    background: linear-gradient(140deg, color-mix(in oklab, var(--card) 90%, transparent), color-mix(in oklab, var(--card) 74%, transparent));
     border: 1px solid color-mix(in oklab, var(--primary) 18%, transparent);
-    backdrop-filter: blur(6px);
+    box-shadow: var(--shadow-elevated);
+    backdrop-filter: blur(18px) saturate(135%);
+  }
+  .section-shell {
+    background: linear-gradient(135deg, color-mix(in oklab, var(--card) 86%, transparent), color-mix(in oklab, var(--card) 70%, transparent));
+    border: 1px solid color-mix(in oklab, var(--primary) 16%, transparent);
+    box-shadow: 0 20px 70px -28px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(14px);
+  }
+  .elevated-card {
+    background: linear-gradient(145deg, color-mix(in oklab, var(--card) 88%, transparent), color-mix(in oklab, var(--card) 70%, transparent));
+    border: 1px solid color-mix(in oklab, var(--border) 90%, transparent);
+    box-shadow: 0 20px 70px -30px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(10px);
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.9rem 1.35rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--primary-foreground);
+    background: linear-gradient(135deg, var(--primary), color-mix(in oklab, var(--accent) 70%, var(--primary)) 100%);
+    box-shadow: var(--shadow-gold);
+    transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+    box-shadow: 0 20px 60px -25px color-mix(in oklab, var(--primary) 90%, transparent);
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.82rem 1.2rem;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--foreground);
+    background: color-mix(in oklab, var(--card) 85%, transparent);
+    border: 1px solid color-mix(in oklab, var(--primary) 20%, transparent);
+    backdrop-filter: blur(10px);
+    transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+  }
+  .btn-secondary:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
+    background: color-mix(in oklab, var(--primary) 10%, var(--card));
+  }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: color-mix(in oklab, var(--foreground) 82%, transparent);
+  }
+  .hero-orb {
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--primary) 28%, transparent), 0 0 120px -30px color-mix(in oklab, var(--primary) 60%, transparent);
+  }
+  .animate-fade-up {
+    animation: fade-up 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

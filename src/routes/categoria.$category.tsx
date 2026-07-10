@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, Play, Send } from "lucide-react";
+import { ArrowLeft, Play, Send, Sparkles } from "lucide-react";
 import { useRef, useState } from "react";
 import { SITE, getCategory, type Product } from "@/config/site";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
@@ -31,23 +31,21 @@ function CategoryPage() {
   const color = "var(--primary)";
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex min-h-screen flex-col">
       <SiteHeader />
-      <main className="flex-1 px-4 sm:px-6 py-10">
-        <div className="max-w-6xl mx-auto">
+      <main className="flex-1 px-4 py-10 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-xs tracking-[0.25em] uppercase text-muted-foreground hover:text-primary transition"
+            className="btn-secondary inline-flex"
           >
-            <ArrowLeft className="w-4 h-4" /> Indietro
+            <ArrowLeft className="h-4 w-4" /> Indietro
           </Link>
 
-          <div className="mt-6 text-center">
-            <p className="display text-2xl sm:text-3xl text-muted-foreground/60">
-              Categoria
-            </p>
+          <div className="glass-panel mt-6 rounded-[32px] p-8 text-center sm:p-10">
+            <p className="section-label">Categoria</p>
             <h1
-              className="display text-6xl sm:text-8xl leading-none"
+              className="display mt-3 text-5xl leading-none sm:text-7xl"
               style={{
                 color,
                 textShadow: `0 0 30px color-mix(in oklab, ${color} 60%, transparent)`,
@@ -55,28 +53,31 @@ function CategoryPage() {
             >
               {c.name}
             </h1>
-            <p className="mt-3 text-xs sm:text-sm tracking-[0.3em] uppercase text-muted-foreground">
+            <p className="mx-auto mt-4 max-w-2xl text-sm uppercase tracking-[0.28em] text-muted-foreground">
               {c.description}
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {c.products.map((p) => (
               <ProductCard key={p.id} product={p} accent={color} />
             ))}
           </div>
 
-          <div className="mt-14 text-center">
-            <p className="text-sm text-muted-foreground tracking-wide">
+          <div className="mt-14 rounded-[32px] section-shell p-8 text-center sm:p-10">
+            <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-primary/40 bg-primary/15">
+              <Sparkles className="h-5 w-5 text-primary" />
+            </div>
+            <p className="mt-4 text-sm tracking-[0.16em] text-muted-foreground">
               Per ordinare, scrivici su Telegram.
             </p>
             <a
               href={SITE.telegramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 rounded-full px-8 py-4 text-sm font-bold tracking-[0.2em] bg-primary text-primary-foreground glow-gold hover:brightness-110 transition"
+              className="btn-primary mt-5"
             >
-              <Send className="w-4 h-4" /> ORDINA SU TELEGRAM
+              <Send className="h-4 w-4" /> Ordina su Telegram
             </a>
           </div>
         </div>
@@ -92,54 +93,45 @@ function ProductCard({ product, accent }: { product: Product; accent: string }) 
 
   const handlePlay = () => {
     setPlaying(true);
-    // wait for the video element to mount, then play
-    setTimeout(() => videoRef.current?.play().catch(() => {}), 0);
+    requestAnimationFrame(() => {
+      videoRef.current?.play().catch(() => {});
+    });
   };
 
   return (
-    <div className="card-surface rounded-2xl overflow-hidden group transition hover:-translate-y-1">
+    <div className="elevated-card group overflow-hidden rounded-[24px] transition duration-300 hover:-translate-y-1">
       <div className="relative aspect-square bg-muted">
         {product.video ? (
           <>
             {playing ? (
-              <video
-                ref={videoRef}
-                src={product.video}
-                controls
-                autoPlay
-                playsInline
-                className="w-full h-full object-cover bg-black"
-              />
+              <video ref={videoRef} src={product.video} controls autoPlay playsInline className="h-full w-full object-cover bg-black" />
             ) : (
               <button
                 type="button"
                 onClick={handlePlay}
                 aria-label={`Riproduci video ${product.name}`}
-                className="relative w-full h-full flex items-center justify-center overflow-hidden group/play"
+                className="group/play relative flex h-full w-full items-center justify-center overflow-hidden"
                 style={{
                   background:
-                    "radial-gradient(circle at 30% 30%, color-mix(in oklab, var(--primary) 30%, transparent), transparent 60%), radial-gradient(circle at 70% 70%, color-mix(in oklab, var(--accent) 35%, transparent), transparent 60%), #0a0a12",
+                    "radial-gradient(circle at 30% 30%, color-mix(in oklab, var(--primary) 28%, transparent), transparent 60%), radial-gradient(circle at 70% 70%, color-mix(in oklab, var(--accent) 32%, transparent), transparent 60%), #0a0a12",
                 }}
               >
-                {/* preview poster: first frame via <video preload=metadata> */}
                 <video
                   src={product.video}
                   preload="metadata"
                   muted
                   playsInline
-                  className="absolute inset-0 w-full h-full object-cover opacity-70"
+                  className="absolute inset-0 h-full w-full object-cover opacity-70"
                 />
-                <div className="absolute inset-0 bg-black/40" />
-                <div
-                  className="relative z-10 flex flex-col items-center gap-3 text-center px-4 transition group-hover/play:scale-105"
-                >
-                  <span
-                    className="w-16 h-16 rounded-full flex items-center justify-center glow-gold"
-                    style={{ background: "var(--primary)" }}
-                  >
-                    <Play className="w-7 h-7 ml-1" style={{ color: "var(--primary-foreground)" }} fill="currentColor" />
+                <div className="absolute inset-0 bg-black/35" />
+                <div className="relative z-10 flex flex-col items-center gap-3 px-4 text-center transition group-hover/play:scale-105">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full glow-gold" style={{ background: "var(--primary)" }}>
+                    <Play className="ml-1 h-7 w-7" style={{ color: "var(--primary-foreground)" }} fill="currentColor" />
                   </span>
-                  <span className="text-[11px] tracking-[0.3em] uppercase font-bold text-white/90">
+                  <span
+                    className="text-[11px] font-semibold uppercase tracking-[0.3em] text-white/90"
+                    style={{ fontFamily: '"Space Grotesk", "Inter", system-ui, sans-serif', fontWeight: 700 }}
+                  >
                     Clicca per riprodurre
                   </span>
                 </div>
@@ -147,25 +139,20 @@ function ProductCard({ product, accent }: { product: Product; accent: string }) 
             )}
           </>
         ) : product.image ? (
-          <img
-            src={product.image}
-            alt={product.name}
-            loading="lazy"
-            className="w-full h-full object-cover"
-          />
+          <img src={product.image} alt={product.name} loading="lazy" className="h-full w-full object-cover" />
         ) : (
-          <div className="w-full h-full" style={{ background: "var(--gradient-gold)" }} />
+          <div className="h-full w-full" style={{ background: "var(--gradient-gold)" }} />
         )}
       </div>
       <div className="p-5">
-        <h3 className="text-base font-bold tracking-wide" style={{ color: accent }}>
+        <h3 className="text-base font-bold tracking-[0.16em]" style={{ color: accent }}>
           {product.name}
         </h3>
-        <ul className="mt-3 divide-y divide-border/60">
+        <ul className="mt-3 divide-y divide-border/70">
           {product.tiers.map((t) => (
             <li key={t.weight} className="flex items-center justify-between py-2 text-sm">
-              <span className="text-muted-foreground tracking-wide">{t.weight}</span>
-              <span className="font-bold" style={{ color: accent }}>€{t.price}</span>
+              <span className="tracking-[0.14em] text-muted-foreground">{t.weight}</span>
+              <span className="font-semibold" style={{ color: accent }}>€{t.price}</span>
             </li>
           ))}
         </ul>
